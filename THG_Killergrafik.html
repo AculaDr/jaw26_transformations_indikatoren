@@ -102,9 +102,9 @@ const G=[[T,'seg1','Transformation'],[minus,'seg2','Sondereffekte mindernd'],[pl
 const gs=G.reduce((a,g)=>a+Math.abs(g[0]),0);
 document.getElementById('bar').innerHTML=G.map(g=>`<div class="${g[1]}" style="flex:${Math.abs(g[0])/gs}"><span>${f(g[0])} Mt</span></div>`).join('');
 const E=[
- ['Dauerhaft weniger','Transformationseffekt','Mehr Strom aus Wind und Sonne, mehr Wärmepumpen und Elektroautos. Diese Einsparung bleibt, auch wenn Öl und Gas wieder billiger werden.'],
+ ['Dauerhaft weniger','Transformationseffekt','Mehr Strom aus PV- und Windanlagen, mehr Wärmepumpen und Elektroautos. Diese Einsparung bleibt, auch wenn Öl und Gas wieder billiger werden.'],
  ['Vorübergehend weniger','Sondereffekt','Öl und Gas waren wegen der Krise sehr teuer. Deshalb wurde weniger Heizöl gekauft, sparsamer gefahren und öfter im Ausland getankt. Sinken die Preise, steigen diese Emissionen wieder.'],
- ['Vorübergehend mehr','Sondereffekt','Weil Gas so teuer war, liefen mehr Kohlekraftwerke. Dazu kam wenig Strom aus Wasserkraft. Auch das hängt an der Krise.']];
+ ['Vorübergehend mehr','Sondereffekt','Weil Gas so teuer war, liefen mehr Kohlekraftwerke. Dazu kam wenig Strom aus Wasserkraft in Deutschland und der EU sowie aus Kernkraft in der EU.']];
 document.getElementById('expl').innerHTML=G.map((g,i)=>`<div style="flex:${Math.abs(g[0])/gs}"><b><i class="mk ${g[1]}"></i>${f(g[0])} Mt · ${E[i][0]}</b><span class="tag">${E[i][1]}</span><p>${E[i][2]}</p></div>`).join('');
 document.getElementById('res').innerHTML=`<b>Unterm Strich: ${f(T)} ${f(minus).replace('−','− ')} ${f(plus).replace('+','+ ')} = ${f(TOT)} Millionen Tonnen</b>, rund 3,4 Prozent weniger als 2025. Die Krise hat also in beide Richtungen gewirkt. Rechnet man ihre Effekte heraus, bleibt ein dauerhafter Rückgang von rund ${f(T).replace('−','')} Millionen Tonnen. Das gilt allerdings nur, wenn sich die Sondereffekte vollständig zurückbilden. Beim Heizöl ist 2027 sogar mit einem Nachholeffekt zu rechnen: Werden die leeren Tanks wieder aufgefüllt, liegt der Absatz über dem tatsächlichen Verbrauch.`;
 
