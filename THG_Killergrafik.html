@@ -41,7 +41,9 @@ svg .val{font-size:13px;font-weight:700;fill:var(--ink)}
 
   <style>.zn{position:absolute;font-size:12px;line-height:1.4;color:#b51818;border-left:2px solid #d62020;padding:1px 0 3px 8px;background:#fff;margin:0}.zn b{color:#b51818}.zm{position:static;margin:8px 0 0}</style>
   <h2 id="h2">Von 649 auf 629 Mio. t CO₂-Äquivalent</h2>
-  <div class="leg"><span><i class="dot" style="background:var(--d)"></i>THG-Minderung durch Transformation</span><span><i class="dot" style="background:var(--t)"></i>Temporäre THG-Veränderung durch Sonder- und Übergangseffekte (netto)</span><span><i style="width:16px;height:0;border-top:2px dashed #d62020;margin-top:7px;flex:none"></i>Angepasste Emissionshöchstmenge KSG 2026</span><span><i style="width:16px;height:12px;border:1px dashed rgba(110,47,138,.6);background:rgba(199,175,214,.3);margin-top:1px;flex:none"></i>Sonder- und Übergangseffekte brutto: Rückgang und Zuwachs</span></div>
+  <style>.opt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.opt button{font:13px Arial,Helvetica,sans-serif;padding:8px 14px;min-height:38px;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:4px;cursor:pointer}.opt button[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}.opt button:focus-visible{outline:2px solid var(--d);outline-offset:2px}</style>
+  <div class="opt"><button type="button" id="oA" aria-pressed="true">Option A: gestapelt</button><button type="button" id="oB" aria-pressed="false">Option B: nebeneinander</button></div>
+  <div class="leg"><span><i class="dot" style="background:var(--d)"></i>THG-Minderung durch Transformation</span><span><i class="dot" style="background:var(--t)"></i><em id="lgN" style="font-style:normal">Temporäre THG-Veränderung durch Sonder- und Übergangseffekte (netto)</em></span><span><i style="width:16px;height:0;border-top:2px dashed #d62020;margin-top:7px;flex:none"></i>Angepasste Emissionshöchstmenge KSG 2026</span><span id="lgB"><i style="width:16px;height:12px;border:1px dashed rgba(110,47,138,.6);background:rgba(199,175,214,.3);margin-top:1px;flex:none"></i>Sonder- und Übergangseffekte brutto: Rückgang und Zuwachs</span></div>
   <p class="unit">[Mt CO₂-Äq.]</p>
   <div class="fig" id="f1" style="height:clamp(300px,38vw,360px)"><svg id="s1" role="img" aria-label="Wasserfall: 649 Mt 2025, minus 12 durch Transformation, Sonder- und Übergangseffekte mit minus 21 und plus 13, netto minus 8, 629 Mt 2026"></svg><div class="zn" id="zn" hidden></div></div>
   <p class="zn zm" id="znm" hidden></p>
@@ -69,6 +71,7 @@ const S=[
  {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',t:-4.50,s:-11.85,tt:'Elektro-Pkw und gestiegene THG-Quote',st:'Preisbedingter Minderverbrauch, Lagerabbau und regionale Verlagerung des Kraftstoffabsatzes ins Ausland'},
  {n:'Landwirtschaft',sh:'Landw.',c:'#b18ab8',t:0,s:-1,tt:'Milchviehbestand konstant',st:'Stickstoffdünger'}];
 const START=649,END=629;
+let MODE=location.hash==='#option-b'?'B':'A';
 const f=v=>{const a=Math.abs(v);if(a<0.05)return '0';const r=a<1?a.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(a);return (v>0?'+':'−')+r};
 const light=c=>`color-mix(in srgb,${c} 45%,#fff)`;
 const T=S.reduce((a,x)=>a+x.t,0),dn=S.reduce((a,x)=>a+Math.min(0,x.s),0),up=S.reduce((a,x)=>a+Math.max(0,x.s),0),TOT=T+dn+up;
@@ -86,7 +89,34 @@ const axis=(o,W,m,y,lo,hi,step)=>{for(let v=lo;v<=hi;v+=step)o.push(`<line x1="$
 const lbl=(o,x,y0,txt)=>txt.split('\n').forEach((t,i)=>o.push(`<text x="${x}" y="${y0+i*15}" text-anchor="middle">${t}</text>`));
 
 const b1=document.getElementById('f1'),s1=document.getElementById('s1');
-const d1=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:60},LO=600,HI=660;
+const d1b=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:60},LO=600,HI=660;
+ const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/5,bw=Math.min(sl*.5,72),o=[];
+ const X=i=>m.l+sl*i+(sl-bw)/2;
+ axis(o,W,m,y,LO,HI,10);
+ const L=[START,START+T,START+T+dn,START+T+dn+up];
+ const rect=(i,a,b,c)=>o.push(`<rect x="${X(i)}" y="${y(Math.max(a,b))}" width="${bw}" height="${Math.abs(y(a)-y(b))}" fill="${c}"/>`);
+ const val=(i,v,t)=>o.push(`<text class="val" x="${X(i)+bw/2}" y="${y(v)-7}" text-anchor="middle">${t}</text>`);
+ const con=(i,v)=>o.push(`<line x1="${X(i)+bw}" x2="${X(i+1)}" y1="${y(v)}" y2="${y(v)}" stroke="#b5b7bb"/>`);
+ rect(0,START,LO,'var(--sum)');val(0,START,START);con(0,L[0]);
+ rect(1,L[0],L[1],'var(--d)');val(1,L[0],f(T));con(1,L[1]);
+ rect(2,L[1],L[2],'var(--t)');val(2,L[1],f(dn));con(2,L[2]);
+ rect(3,L[2],L[3],'var(--t)');val(3,L[3],f(up));con(3,L[3]);
+ rect(4,END,LO,'var(--sum)');val(4,END,END);
+ const by=y(L[2])+18,bx1=X(2),bx2=X(3)+bw;
+ o.push(`<path d="M${bx1} ${by-5}V${by}H${bx2}V${by-5}" fill="none" stroke="var(--mute)"/><text class="val" x="${(bx1+bx2)/2}" y="${by+16}" text-anchor="middle">netto ${f(dn+up)}</text>`);
+ const ZIEL=625,sx=m.l+sl*4+4,zn=document.getElementById('zn'),zm=document.getElementById('znm');
+ const ZT='<b>Rote Linie: angepasste Emissionshöchstmenge nach Klimaschutzgesetz (KSG) für 2026 (625 Mio. t CO₂-Äq.).</b> Die Zielverfehlung von rund 4 Mio. t liegt innerhalb der Spannbreite, um die vorläufige Schätzungen erfahrungsgemäß vom späteren Ist-Wert abweichen können.';
+ zn.innerHTML=ZT;zm.innerHTML=ZT;zn.hidden=false;
+ zn.style.left=sx+'px';zn.style.width=(W-m.r-sx)+'px';zn.style.top=y(HI)+'px';
+ const fits=sl>=190&&zn.offsetHeight<y(END+3)-y(HI);
+ zn.hidden=!fits;zm.hidden=fits;
+ o.push(`<line x1="${fits?sx:X(4)-6}" x2="${W-m.r}" y1="${y(ZIEL)}" y2="${y(ZIEL)}" stroke="#d62020" stroke-width="2" stroke-dasharray="6 3"/>`);
+ if(fits)o.push(`<line x1="${sx+1}" x2="${sx+1}" y1="${y(HI)+zn.offsetHeight}" y2="${y(ZIEL)}" stroke="#d62020" stroke-width="2"/>`);
+ else o.push(`<text x="${W-m.r}" y="${y(ZIEL)+15}" text-anchor="end" style="fill:#d62020;font-weight:700">${ZIEL}</text>`);
+ (sl>=150?['2025','THG-Minderung durch\nTransformation','Temporärer Rückgang\ndurch Sonder- und\nÜbergangseffekte','Temporärer Zuwachs\ndurch Sonder- und\nÜbergangseffekte','2026']:['2025','Transfor-\nmation','Temporärer\nRückgang','Temporärer\nZuwachs','2026']).forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
+ o.push(`<line x1="${m.l}" x2="${W-m.r}" y1="${y(LO)}" y2="${y(LO)}" stroke="var(--ink)"/>`);
+ s1.innerHTML=o.join('')};
+const d1=()=>{if(MODE==='B')return d1b();const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:60},LO=600,HI=660;
  const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/4,bw=Math.min(sl*.46,80),o=[];
  const X=i=>m.l+sl*i+(sl-bw)/2,gap=sl-bw;
  axis(o,W,m,y,LO,HI,10);
@@ -132,6 +162,12 @@ const d2=()=>{const W=b2.clientWidth,H=b2.clientHeight,narrow=W<520,m={l:30,r:4,
 
 const r1=new ResizeObserver(d1);r1.observe(b1);
 const r2=new ResizeObserver(d2);r2.observe(b2);
+const oA=document.getElementById('oA'),oB=document.getElementById('oB'),lgN=document.getElementById('lgN'),lgB=document.getElementById('lgB');
+const setMode=md=>{MODE=md;oA.setAttribute('aria-pressed',String(md==='A'));oB.setAttribute('aria-pressed',String(md==='B'));lgB.hidden=md==='B';lgN.textContent='Temporäre THG-Veränderung durch Sonder- und Übergangseffekte'+(md==='A'?' (netto)':'');d1()};
+oA.addEventListener('click',()=>{location.hash='option-a';setMode('A')});
+oB.addEventListener('click',()=>{location.hash='option-b';setMode('B')});
+addEventListener('hashchange',()=>setMode(location.hash==='#option-b'?'B':'A'));
+setMode(MODE);
 }
 </script>
 </body></html>
