@@ -66,7 +66,7 @@ const S=[
  {n:'Energiewirtschaft',sh:'Energie',c:'#5c5f6e',t:-6.45,s:12.9,tt:'Zubau von Wind- und Solaranlagen',st:'Mehr Kohlestrom durch hohe Gaspreise (Fuel-Switch)'},
  {n:'Industrie',sh:'Industrie',c:'#7cc4ba',t:0,s:-0.8,tt:'Kein Transformationseffekt',st:'Etwas mehr Stahl und Zement, aber weniger Produktion in Grundstoffchemie und übriger Industrie durch hohe fossile Energiepreise'},
  {n:'Gebäude',sh:'Gebäude',c:'#d6559b',t:-1.41,s:-7.37,tt:'Wärmepumpen',st:'Absatzrückgang leichtes Heizöl: Preis- und Lagereffekt'},
- {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',t:-4.50,s:-11.85,tt:'Elektro-Pkw und gestiegene THG-Quote',st:'Sparsameres Fahren, Tanktourismus und Lagerabbau durch hohe Kraftstoffpreise'},
+ {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',t:-4.50,s:-11.85,tt:'Elektro-Pkw und gestiegene THG-Quote',st:'Preisbedingter Minderverbrauch, Lagerabbau und regionale Verlagerung des Kraftstoffabsatzes ins Ausland'},
  {n:'Landwirtschaft',sh:'Landw.',c:'#b18ab8',t:0,s:-1,tt:'Milchviehbestand konstant',st:'Stickstoffdünger'}];
 const START=649,END=629;
 const f=v=>{const a=Math.abs(v);if(a<0.05)return '0';const r=a<1?a.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(a);return (v>0?'+':'−')+r};
@@ -75,7 +75,7 @@ const T=S.reduce((a,x)=>a+x.t,0),dn=S.reduce((a,x)=>a+Math.min(0,x.s),0),up=S.re
 
 
 const G=[[T,'THG-Minderung durch Transformation','','var(--d)','Der Zubau von Wind- und Solaranlagen, mehr Wärmepumpen und Elektro-Pkw sowie die gestiegene THG-Quote senken die Emissionen dauerhaft. Diese Minderung bleibt, auch wenn Öl und Gas wieder günstiger werden.'],
- [dn,'Temporärer Rückgang durch Sonder- und Übergangseffekte','','var(--t)','Die Krise trieb die Verbraucherpreise für Diesel, Benzin und Heizöl auf Rekordniveau. Verbraucher fuhren sparsamer, schoben Käufe auf und füllten ihre Tanks nicht vollständig auf. Zudem wurde häufiger im Ausland getankt (Tanktourismus). Sinken die Preise, dürften diese Emissionen wieder steigen.'],
+ [dn,'Temporärer Rückgang durch Sonder- und Übergangseffekte','','var(--t)','Infolge der Krise stiegen die Verbraucherpreise für Diesel, Benzin und Heizöl auf Rekordniveau. Die Nachfrage reagierte mit preisbedingtem Minderverbrauch, zeitlich verschobenen Käufen (geringere Lagerbefüllung) und einer regionalen Verlagerung des Kraftstoffabsatzes. Mit sinkenden Preisen ist eine Umkehr dieser Effekte zu erwarten.'],
  [up,'Temporärer Zuwachs durch Sonder- und Übergangseffekte','','var(--t)','Die hohen Gaspreise machten Kohlekraftwerke in Deutschland und Europa wieder wettbewerbsfähiger als Gaskraftwerke (Fuel-Switch).']];
 document.getElementById('gc').innerHTML=G.map(g=>`<div class="c" style="--k:${g[3]}"><div class="n">${f(g[0])}</div><div class="l">${g[1]}</div><p>${g[4]}</p></div>`).join('');
 document.getElementById('sc').innerHTML=S.map(x=>`<div class="c s" style="--k:${x.c}"><h3>${x.n} · ${f(x.t+x.s)}</h3>
