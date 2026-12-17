@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THG-Wasserfall 2025–2026</title>
-<meta name="claude:search" content="Grafik zur Veränderung der Treibhausgasemissionen in Deutschland von 2025 auf 2026. Ein Wasserfalldiagramm teilt den Rückgang in dauerhafte und temporäre Effekte, ein zweites Säulendiagramm zeigt die Sektoren Energiewirtschaft, Industrie, Gebäude, Verkehr und Landwirtschaft. Erklärkarten, Quellen und ein methodischer Hinweis ergänzen die Charts.">
+<meta name="claude:search" content="Grafik zur Veränderung der Treibhausgasemissionen in Deutschland von 2025 auf 2026. Ein Wasserfalldiagramm teilt den Rückgang in THG-Minderung durch Transformation und temporäre Veränderung durch Sonder- und Übergangseffekte, ein zweites Säulendiagramm zeigt die Sektoren Energiewirtschaft, Industrie, Gebäude, Verkehr und Landwirtschaft. Erklärkarten, Quellen und ein methodischer Hinweis ergänzen die Charts.">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#1f2024;--mute:#5f636b;--soft:#f3f3f4;--line:#dcdde0;--grid:#e8e9eb;--sum:#9a9a9a;--d:#6e2f8a;--t:#c7afd6;
 --ew:#5c5f6e;--ind:#7cc4ba;--geb:#d6559b;--vk:#2f86c8;--lw:#b18ab8}
@@ -36,47 +36,47 @@ svg .val{font-size:13px;font-weight:700;fill:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
-  <h1 id="h1" style="max-width:24em">Emissionen sinken 2026 um 22 Mio. t, davon 14 Mio. t dauerhaft durch die Energiewende</h1>
+  <h1 id="h1" style="max-width:24em">Emissionen sinken 2026 um 20 Mio. t, davon 12 Mio. t durch Transformation</h1>
   <p class="sub">Veränderung der Treibhausgasemissionen 2025–2026</p>
 
   <style>.zn{position:absolute;font-size:12px;line-height:1.4;color:#b51818;border-left:2px solid #d62020;padding:1px 0 3px 8px;background:#fff;margin:0}.zn b{color:#b51818}.zm{position:static;margin:8px 0 0}</style>
-  <h2 id="h2">Von 649 auf 627 Mio. t CO₂-Äquivalent</h2>
-  <div class="leg"><span><i class="dot" style="background:var(--d)"></i>Dauerhaft</span><span><i class="dot" style="background:var(--t)"></i>Temporär (netto)</span><span><i style="width:16px;height:0;border-top:2px dashed #d62020;margin-top:7px;flex:none"></i>Angepasste Emissionshöchstmenge KSG 2026</span><span><i style="width:16px;height:12px;border:1px dashed rgba(110,47,138,.6);background:rgba(199,175,214,.3);margin-top:1px;flex:none"></i>Temporär brutto: Rückgang und Zuwachs</span></div>
+  <h2 id="h2">Von 649 auf 629 Mio. t CO₂-Äquivalent</h2>
+  <div class="leg"><span><i class="dot" style="background:var(--d)"></i>THG-Minderung durch Transformation</span><span><i class="dot" style="background:var(--t)"></i>Temporäre THG-Veränderung durch Sonder- und Übergangseffekte (netto)</span><span><i style="width:16px;height:0;border-top:2px dashed #d62020;margin-top:7px;flex:none"></i>Angepasste Emissionshöchstmenge KSG 2026</span><span><i style="width:16px;height:12px;border:1px dashed rgba(110,47,138,.6);background:rgba(199,175,214,.3);margin-top:1px;flex:none"></i>Sonder- und Übergangseffekte brutto: Rückgang und Zuwachs</span></div>
   <p class="unit">[Mt CO₂-Äq.]</p>
-  <div class="fig" id="f1" style="height:clamp(300px,38vw,360px)"><svg id="s1" role="img" aria-label="Wasserfall: 649 Mt 2025, minus 14 dauerhaft, temporäre Veränderung als gestapelter Balken mit minus 20 und plus 11, netto minus 9, 627 Mt 2026"></svg><div class="zn" id="zn" hidden></div></div>
+  <div class="fig" id="f1" style="height:clamp(300px,38vw,360px)"><svg id="s1" role="img" aria-label="Wasserfall: 649 Mt 2025, minus 12 durch Transformation, Sonder- und Übergangseffekte mit minus 21 und plus 13, netto minus 8, 629 Mt 2026"></svg><div class="zn" id="zn" hidden></div></div>
   <p class="zn zm" id="znm" hidden></p>
   <div class="cards" id="gc"></div>
 
   <div class="sec">
     <h2>Veränderung nach Sektoren</h2>
-    <div class="leg"><span><i class="dot" style="background:#5c5f6e"></i>Kräftige Sektorfarbe: dauerhaft</span><span><i class="dot" style="background:#bfc1c7"></i>Helle Sektorfarbe: temporär</span></div>
+    <div class="leg"><span><i class="dot" style="background:#5c5f6e"></i>Kräftige Sektorfarbe: THG-Minderung durch Transformation</span><span><i class="dot" style="background:#bfc1c7"></i>Helle Sektorfarbe: temporäre THG-Veränderung durch Sonder- und Übergangseffekte</span></div>
     <p class="unit">[Mt CO₂-Äq.]</p>
-    <div class="fig" id="f2" style="height:clamp(320px,40vw,380px)"><svg id="s2" role="img" aria-label="Veränderung je Sektor, getrennt nach dauerhaften und temporären Effekten"></svg></div>
+    <div class="fig" id="f2" style="height:clamp(320px,40vw,380px)"><svg id="s2" role="img" aria-label="Veränderung je Sektor, getrennt nach Transformation sowie Sonder- und Übergangseffekten"></svg></div>
     <div class="cards" id="sc"></div>
   </div>
 
-  <p class="foot" style="margin-top:22px">Oben: y-Achse verkürzt, Abweichung von 1 Mt durch Rundung. Werte gerundet.</p>
-  <p class="foot"><b>Quellen:</b> Historische Werte: Agora Energiewende nach UBA 2026a. 2026: Schätzung von Agora Energiewende basierend auf: AGEB 2026a/b/c/d, UBA 2026a/b, BNetzA 2026j, BDEW 2026d, DWD 2026a, Destatis 2026l/t/y/z/ab, WV Stahl 2026a. Aufteilung in dauerhafte und temporäre Effekte: eigene Berechnung auf Basis von AGEE-Stat 2026, BDEW 2026, KBA 2026, BDH 2026, BWP 2026.</p>
-  <p class="foot"><b>Methodischer Hinweis:</b> Dauerhafte Effekte ergeben sich jeweils aus dem 2026 wirksamen Zubau, also dem anteilig wirksamen Zubau 2026 zuzüglich des erstmals ganzjährig wirksamen Überhangs aus 2025. <b>EE-Zubau:</b> monatlicher Nettozubau laut Marktstammdatenregister, gewichtet mit dem nach Inbetriebnahme zur Monatsmitte verbleibenden Anteil des Jahresertrags (monatliches Erzeugungsprofil laut Agorameter), multipliziert mit technologiespezifischen Volllaststunden und UBA-Vermeidungsfaktoren. <b>Wärmepumpen:</b> Zubau gewichtet mit dem verbleibenden Anteil am Jahreswärmebedarf; Monatsprofil = (1 − Warmwasseranteil) × GTZ-Anteil + Warmwasseranteil / 12, Gradtagzahlen nach DWD (VDI 3807, 20 °C), einwohnergewichtet nach Bundesland. <b>E-Autos:</b> wirksame Fahrzeuge (Neuzulassungen anteilig im Zulassungsjahr, Rest als Überhang im Folgejahr) × angenommene Fahrleistung × Verbrauch des ersetzten Verbrenners × Emissionsfaktor fossiler Kraftstoffe.</p>
+  <p class="foot" style="margin-top:22px">Oben: y-Achse verkürzt. Werte gerundet.</p>
+  <p class="foot"><b>Quellen:</b> Historische Werte: Agora Energiewende nach UBA 2026a. 2026: Schätzung von Agora Energiewende basierend auf: AGEB 2026a/b/c/d, UBA 2026a/b, BNetzA 2026j, BDEW 2026d, DWD 2026a, Destatis 2026l/t/y/z/ab, WV Stahl 2026a. Aufteilung in Transformations- sowie Sonder- und Übergangseffekte: eigene Berechnung auf Basis von AGEE-Stat 2026, BDEW 2026, KBA 2026, BDH 2026, BWP 2026.</p>
+  <p class="foot"><b>Methodischer Hinweis:</b> Transformationseffekte ergeben sich jeweils aus dem 2026 wirksamen Zubau, also dem anteilig wirksamen Zubau 2026 zuzüglich des erstmals ganzjährig wirksamen Überhangs aus 2025. <b>EE-Zubau:</b> monatlicher Nettozubau laut Marktstammdatenregister, gewichtet mit dem nach Inbetriebnahme zur Monatsmitte verbleibenden Anteil des Jahresertrags (monatliches Erzeugungsprofil laut Agorameter), multipliziert mit technologiespezifischen Volllaststunden und UBA-Vermeidungsfaktoren. <b>Wärmepumpen:</b> Zubau gewichtet mit dem verbleibenden Anteil am Jahreswärmebedarf; Monatsprofil = (1 − Warmwasseranteil) × GTZ-Anteil + Warmwasseranteil / 12, Gradtagzahlen nach DWD (VDI 3807, 20 °C), einwohnergewichtet nach Bundesland. <b>E-Autos:</b> wirksame Fahrzeuge (Neuzulassungen anteilig im Zulassungsjahr, Rest als Überhang im Folgejahr) × angenommene Fahrleistung × Verbrauch des ersetzten Verbrenners × Emissionsfaktor fossiler Kraftstoffe.</p>
 </div>
 
 <script>
 {
 const S=[
- {n:'Energiewirtschaft',sh:'Energie',c:'#5c5f6e',t:-8,s:10.6,tt:'EE-Zubau',st:'Mehr Kohle durch Fuel-Switch, schwache Wasserkraft (DE + EU), schwache Kernkrafterzeugung'},
- {n:'Industrie',sh:'Industrie',c:'#7cc4ba',t:0,s:0.5,tt:'Kein dauerhafter Effekt',st:'Stahl-Rebound, mehr Düngemittel- und Ammoniakproduktion; mindernd: schwache Grundstoffchemie und verarbeitendes Gewerbe'},
- {n:'Gebäude',sh:'Gebäude',c:'#d6559b',t:-1.41,s:-9.29,tt:'Wärmepumpen',st:'Absatzrückgang leichtes Heizöl: Preis- und Lagereffekt'},
- {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',t:-4.31,s:-9.57,tt:'E-Autos und Biodiesel',st:'Tanktourismus, Verhaltensanpassung durch langsameres Fahren, Lagerabbau bei Großverbrauchern'},
+ {n:'Energiewirtschaft',sh:'Energie',c:'#5c5f6e',t:-6.45,s:12.9,tt:'Zubau von Wind- und Solaranlagen',st:'Mehr Kohlestrom durch hohe Gaspreise (Fuel-Switch)'},
+ {n:'Industrie',sh:'Industrie',c:'#7cc4ba',t:0,s:-0.8,tt:'Kein Transformationseffekt',st:'Etwas mehr Stahl und Zement, aber weniger Produktion in Grundstoffchemie und übriger Industrie durch hohe fossile Energiepreise'},
+ {n:'Gebäude',sh:'Gebäude',c:'#d6559b',t:-1.41,s:-7.37,tt:'Wärmepumpen',st:'Absatzrückgang leichtes Heizöl: Preis- und Lagereffekt'},
+ {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',t:-4.50,s:-11.85,tt:'Elektro-Pkw und gestiegene THG-Quote',st:'Sparsameres Fahren, Tanktourismus und Lagerabbau durch hohe Kraftstoffpreise'},
  {n:'Landwirtschaft',sh:'Landw.',c:'#b18ab8',t:0,s:-1,tt:'Milchviehbestand konstant',st:'Stickstoffdünger'}];
-const START=649,END=627;
+const START=649,END=629;
 const f=v=>{const a=Math.abs(v);if(a<0.05)return '0';const r=a<1?a.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(a);return (v>0?'+':'−')+r};
 const light=c=>`color-mix(in srgb,${c} 45%,#fff)`;
 const T=S.reduce((a,x)=>a+x.t,0),dn=S.reduce((a,x)=>a+Math.min(0,x.s),0),up=S.reduce((a,x)=>a+Math.max(0,x.s),0),TOT=T+dn+up;
 
 
-const G=[[T,'Dauerhafter Rückgang','Dauerhafter\nRückgang','var(--d)','Mehr Strom aus PV- und Windanlagen, mehr Wärmepumpen und Elektroautos. Diese Einsparung bleibt, auch wenn Öl und Gas wieder billiger werden.'],
- [dn,'Temporärer Rückgang','Temporärer\nRückgang','var(--t)','Öl und Gas waren wegen der Krise sehr teuer. Deshalb wurde weniger Heizöl gekauft, sparsamer gefahren und öfter im Ausland getankt. Sinken die Preise, steigen diese Emissionen wieder.'],
- [up,'Temporärer Zuwachs','Temporärer\nZuwachs','var(--t)','Weil Gas so teuer war, liefen mehr Kohlekraftwerke. Dazu kam wenig Strom aus Wasserkraft in Deutschland und der EU sowie aus Kernkraft in der EU.']];
+const G=[[T,'THG-Minderung durch Transformation','','var(--d)','Der Zubau von Wind- und Solaranlagen, mehr Wärmepumpen und Elektro-Pkw sowie die gestiegene THG-Quote senken die Emissionen dauerhaft. Diese Minderung bleibt, auch wenn Öl und Gas wieder günstiger werden.'],
+ [dn,'Temporärer Rückgang durch Sonder- und Übergangseffekte','','var(--t)','Die Krise trieb die Verbraucherpreise für Diesel, Benzin und Heizöl auf Rekordniveau. Verbraucher fuhren sparsamer, schoben Käufe auf und füllten ihre Tanks nicht vollständig auf. Zudem wurde häufiger im Ausland getankt (Tanktourismus). Sinken die Preise, dürften diese Emissionen wieder steigen.'],
+ [up,'Temporärer Zuwachs durch Sonder- und Übergangseffekte','','var(--t)','Die hohen Gaspreise machten Kohlekraftwerke in Deutschland und Europa wieder wettbewerbsfähiger als Gaskraftwerke (Fuel-Switch).']];
 document.getElementById('gc').innerHTML=G.map(g=>`<div class="c" style="--k:${g[3]}"><div class="n">${f(g[0])}</div><div class="l">${g[1]}</div><p>${g[4]}</p></div>`).join('');
 document.getElementById('sc').innerHTML=S.map(x=>`<div class="c s" style="--k:${x.c}"><h3>${x.n} · ${f(x.t+x.s)}</h3>
 <div class="r"><i class="dot" style="background:${x.c}"></i><b>${f(x.t)}</b><span>${x.tt}</span></div>
@@ -86,7 +86,7 @@ const axis=(o,W,m,y,lo,hi,step)=>{for(let v=lo;v<=hi;v+=step)o.push(`<line x1="$
 const lbl=(o,x,y0,txt)=>txt.split('\n').forEach((t,i)=>o.push(`<text x="${x}" y="${y0+i*15}" text-anchor="middle">${t}</text>`));
 
 const b1=document.getElementById('f1'),s1=document.getElementById('s1');
-const d1=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:44},LO=600,HI=660;
+const d1=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:60},LO=600,HI=660;
  const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/4,bw=Math.min(sl*.46,80),o=[];
  const X=i=>m.l+sl*i+(sl-bw)/2,gap=sl-bw;
  axis(o,W,m,y,LO,HI,10);
@@ -97,15 +97,17 @@ const d1=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:44},LO
  rect(0,START,LO,'var(--sum)');val(X(0)+bw/2,y(START)-7,START);con(0,START);
  rect(1,START,L1,'var(--d)');val(X(1)+bw/2,y(START)-7,f(T));con(1,L1);
  const gw=bw*1.3,gx=X(2)-(gw-bw)/2,wide=gap>90;
- o.push(`<rect x="${gx}" y="${y(L1+up)}" width="${gw}" height="${y(L1+dn)-y(L1+up)}" fill="var(--t)" fill-opacity=".22" stroke="var(--d)" stroke-opacity=".45" stroke-dasharray="4 3"/>`);
- o.push(`<line x1="${gx}" x2="${gx+gw}" y1="${y(L1)}" y2="${y(L1)}" stroke="var(--d)" stroke-opacity=".7" stroke-width="1.5"/>`);
+ const gp=3;
+ o.push(`<rect x="${gx}" y="${y(L1+up)}" width="${gw}" height="${y(L1)-y(L1+up)-gp}" fill="var(--t)" fill-opacity=".3" stroke="var(--d)" stroke-opacity=".5" stroke-dasharray="4 3"/>`);
+ o.push(`<rect x="${gx}" y="${y(L1)+gp}" width="${gw}" height="${y(L1+dn)-y(L1)-gp}" fill="var(--t)" fill-opacity=".3" stroke="var(--d)" stroke-opacity=".5" stroke-dasharray="4 3"/>`);
+ o.push(`<line x1="${gx-4}" x2="${gx+gw+4}" y1="${y(L1)}" y2="${y(L1)}" stroke="var(--d)" stroke-opacity=".8" stroke-width="1.5"/>`);
  rect(2,L1,NET,'var(--t)');
  o.push(`<text x="${gx+gw/2}" y="${y(L1+up)-6}" text-anchor="middle">${f(up)}${wide?' Zuwachs':''}</text><text x="${gx+gw/2}" y="${y(L1+dn)+15}" text-anchor="middle">${f(dn)}${wide?' Rückgang':''}</text>`);
  o.push(`<text class="val" x="${gx+gw+6}" y="${(y(L1)+y(NET))/2+5}" style="font-size:15px">${f(dn+up)}</text>`);
  o.push(`<line x1="${gx+gw}" x2="${X(3)}" y1="${y(NET)}" y2="${y(NET)}" stroke="#b5b7bb"/>`);
  rect(3,END,LO,'var(--sum)');val(X(3)+bw/2,y(END)-7,END);
  const ZIEL=625,sx=m.l+sl*3+6,zn=document.getElementById('zn'),zm=document.getElementById('znm');
- const ZT='<b>Rote Linie: angepasste Emissionshöchstmenge nach Klimaschutzgesetz (KSG) für 2026 (625 Mio. t CO₂-Äq.).</b> Die Zielverfehlung von rund 2 Mio. t liegt innerhalb der Spannbreite, um die vorläufige Schätzungen erfahrungsgemäß vom späteren Ist-Wert abweichen können.';
+ const ZT='<b>Rote Linie: angepasste Emissionshöchstmenge nach Klimaschutzgesetz (KSG) für 2026 (625 Mio. t CO₂-Äq.).</b> Die Zielverfehlung von rund 4 Mio. t liegt innerhalb der Spannbreite, um die vorläufige Schätzungen erfahrungsgemäß vom späteren Ist-Wert abweichen können.';
  zn.innerHTML=ZT;zm.innerHTML=ZT;zn.hidden=false;
  zn.style.left=sx+'px';zn.style.width=(W-m.r-sx)+'px';zn.style.top=y(HI)+'px';
  const fits=sl>=190&&zn.offsetHeight<y(END+3)-y(HI);
@@ -113,12 +115,12 @@ const d1=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:24,b:44},LO
  o.push(`<line x1="${fits?sx:X(3)-6}" x2="${W-m.r}" y1="${y(ZIEL)}" y2="${y(ZIEL)}" stroke="#d62020" stroke-width="2" stroke-dasharray="6 3"/>`);
  if(fits)o.push(`<line x1="${sx+1}" x2="${sx+1}" y1="${y(HI)+zn.offsetHeight}" y2="${y(ZIEL)}" stroke="#d62020" stroke-width="2"/>`);
  else o.push(`<text x="${W-m.r}" y="${y(ZIEL)+15}" text-anchor="end" style="fill:#d62020;font-weight:700">${ZIEL}</text>`);
- ['2025','Dauerhafter\nRückgang','Temporäre\nVeränderung','2026'].forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
+ (gap>150?['2025','THG-Minderung durch\nTransformation','Temporäre THG-Veränderung\ndurch Sonder- und\nÜbergangseffekte','2026']:['2025','Trans-\nformation','Sonder- und\nÜbergangs-\neffekte','2026']).forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
  o.push(`<line x1="${m.l}" x2="${W-m.r}" y1="${y(LO)}" y2="${y(LO)}" stroke="var(--ink)"/>`);
  s1.innerHTML=o.join('')};
 
 const b2=document.getElementById('f2'),s2=document.getElementById('s2');
-const d2=()=>{const W=b2.clientWidth,H=b2.clientHeight,narrow=W<520,m={l:30,r:4,t:12,b:46},LO=-15,HI=15;
+const d2=()=>{const W=b2.clientWidth,H=b2.clientHeight,narrow=W<520,m={l:30,r:4,t:12,b:46},LO=-20,HI=15;
  const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/S.length,bw=Math.min(sl*.4,50),o=[];
  axis(o,W,m,y,LO,HI,5);
  S.forEach((s,i)=>{const x=m.l+sl*i+(sl-bw)/2,cx=x+bw/2;
