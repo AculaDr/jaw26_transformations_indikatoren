@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THG-Wasserfall 2025–2026</title>
-<meta name="claude:search" content="Grafik zur Veränderung der Treibhausgasemissionen in Deutschland von 2025 auf 2026. Ein Wasserfalldiagramm teilt den Rückgang in THG-Minderung durch Transformation (abzüglich zusätzlichem Strombedarf von Wärmepumpen und E-Pkw), Mehrbedarf von Rechenzentren und temporäre Veränderung durch Sonder- und Übergangseffekte; ein zweites Säulendiagramm zeigt die Sektoren Energiewirtschaft, Industrie, Gebäude, Verkehr und Landwirtschaft. Erklärkarten, Quellen und ein methodischer Hinweis ergänzen die Charts.">
+<meta name="claude:search" content="Grafik zur Veränderung der Treibhausgasemissionen in Deutschland von 2025 auf 2026. Ein Wasserfalldiagramm teilt den Rückgang in THG-Minderung durch Transformation (abzüglich zusätzlichem Strombedarf von Wärmepumpen, E-Pkw und Rechenzentren) und temporäre Veränderung durch Sonder- und Übergangseffekte; ein zweites Säulendiagramm zeigt die Sektoren Energiewirtschaft, Industrie, Gebäude, Verkehr und Landwirtschaft. Erklärkarten, Quellen und ein methodischer Hinweis ergänzen die Charts.">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1f2024;--mute:#5f636b;--soft:#f3f3f4;--line:#dcdde0;--grid:#e8e9eb;--sum:#9a9a9a;--d:#6e2f8a;--t:#c7afd6;--rz:#d9a13b}
+:root{color-scheme:light;--bg:#fff;--ink:#1f2024;--mute:#5f636b;--soft:#f3f3f4;--line:#dcdde0;--grid:#e8e9eb;--sum:#9a9a9a;--d:#6e2f8a;--t:#c7afd6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif;overflow-x:clip}
 .wrap{max-width:1000px;margin:0 auto;padding:22px max(3vw,16px) 32px}
@@ -21,7 +21,7 @@ h2{font-size:16px;margin:0 0 8px}
 .fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:var(--mute)}
 svg .val{font-size:13px;font-weight:700;fill:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
 .c{background:var(--soft);border-top:5px solid var(--k);padding:14px 14px 16px}
 .c .n{font-size:21px;font-weight:700;color:var(--ink)}
 .c .l{color:var(--mute);font-size:13px;margin:2px 0 10px}
@@ -38,72 +38,71 @@ svg .val{font-size:13px;font-weight:700;fill:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
-  <h1 id="h1">Emissionen sinken 2026 um 20 Mio. t, davon 11 Mio. t durch Transformation</h1>
+  <h1 id="h1">Emissionen sinken 2026 um 20 Mio. t, davon rund 10 Mio. t durch Transformation</h1>
   <p class="sub">Veränderung der Treibhausgasemissionen 2025–2026</p>
 
   <h2>Von 649 auf 629 Mio. t CO₂-Äquivalent</h2>
   <div class="opt"><button type="button" id="oA" aria-pressed="true">Option A: gestapelt</button><button type="button" id="oB" aria-pressed="false">Option B: nebeneinander</button></div>
   <div class="leg">
     <span><i class="dot" style="background:var(--d)"></i>THG-Minderung durch Transformation</span>
-    <span><i class="dot hat" style="background:repeating-linear-gradient(45deg,#6e2f8a 0 2px,#fff 2px 4px);border:1px solid #6e2f8a"></i>Strombedarf zusätzlicher Wärmepumpen und E-Pkw</span>
-    <span><i class="dot" style="background:var(--rz)"></i>Mehrbedarf Rechenzentren</span>
+    <span><i class="dot hat" style="background:repeating-linear-gradient(45deg,#6e2f8a 0 2px,#fff 2px 4px);border:1px solid #6e2f8a"></i>Zusätzlicher Strombedarf: Wärmepumpen, E-Pkw, Rechenzentren</span>
     <span><i class="dot" style="background:var(--t)"></i><em id="lgN" style="font-style:normal">Temporäre THG-Veränderung durch Sonder- und Übergangseffekte (netto)</em></span>
     <span id="lgB"><i style="width:16px;height:12px;border:1px dashed rgba(110,47,138,.6);background:rgba(199,175,214,.3);margin-top:1px;flex:none"></i>Hinterlegt: Brutto-Effekte</span>
     <span><i style="width:16px;height:0;border-top:2px dashed #d62020;margin-top:7px;flex:none"></i>Angepasste Emissionshöchstmenge KSG 2026</span>
   </div>
   <p class="unit">[Mt CO₂-Äq.]</p>
-  <div class="fig" id="f1" style="height:clamp(310px,40vw,380px)"><svg id="s1" role="img" aria-label="Wasserfall: 649 Mt 2025, minus 12 Transformation brutto, plus 1 Strombedarf Elektrifizierung, plus 0,7 Rechenzentren, Sonder- und Übergangseffekte minus 21 und plus 11, 629 Mt 2026"></svg><div class="zn" id="zn" hidden></div></div>
+  <div class="fig" id="f1" style="height:clamp(310px,40vw,380px)"><svg id="s1" role="img" aria-label="Wasserfall: 649 Mt 2025, minus 12 Transformation brutto, plus 1,8 zusätzlicher Strombedarf, Sonder- und Übergangseffekte minus 21 und plus 11, 629 Mt 2026"></svg><div class="zn" id="zn" hidden></div></div>
   <p class="zn zm" id="znm" hidden></p>
+  <p class="foot" style="margin-top:6px">Rundungsdifferenzen. Die y-Achse ist verkürzt.</p>
   <div class="cards" id="gc"></div>
 
   <div class="sec">
     <h2>Veränderung nach Sektoren</h2>
     <div class="leg">
       <span><i class="dot" style="background:#5c5f6e"></i>Kräftige Sektorfarbe: THG-Minderung durch Transformation</span>
-      <span><i class="dot hat" style="background:repeating-linear-gradient(45deg,#5c5f6e 0 2px,#fff 2px 4px);border:1px solid #5c5f6e"></i>Schraffiert: Strombedarf zusätzlicher Wärmepumpen und E-Pkw</span>
-      <span><i class="dot" style="background:var(--rz)"></i>Mehrbedarf Rechenzentren</span>
+      <span><i class="dot hat" style="background:repeating-linear-gradient(45deg,#5c5f6e 0 2px,#fff 2px 4px);border:1px solid #5c5f6e"></i>Schraffiert: zusätzlicher Strombedarf (Transformation)</span>
       <span><i class="dot" style="background:#bfc1c7"></i>Helle Sektorfarbe: temporäre THG-Veränderung durch Sonder- und Übergangseffekte</span>
     </div>
     <p class="unit">[Mt CO₂-Äq.]</p>
-    <div class="fig" id="f2" style="height:clamp(320px,40vw,380px)"><svg id="s2" role="img" aria-label="Veränderung je Sektor, getrennt nach Transformation, Strombedarf der Elektrifizierung, Rechenzentren sowie Sonder- und Übergangseffekten"></svg></div>
+    <div class="fig" id="f2" style="height:clamp(320px,40vw,380px)"><svg id="s2" role="img" aria-label="Veränderung je Sektor, getrennt nach Transformation, zusätzlichem Strombedarf sowie Sonder- und Übergangseffekten"></svg></div>
+    <p class="foot" style="margin-top:6px">Rundungsdifferenzen.</p>
     <div class="cards" id="sc"></div>
   </div>
 
-  <p class="foot" style="margin-top:22px">Oben: y-Achse verkürzt. Werte gerundet, Abweichungen in den Summen durch Rundung.</p>
-  <p class="foot"><b>Quellen:</b> Historische Werte: Agora Energiewende nach UBA 2026a. 2026: Schätzung von Agora Energiewende basierend auf: AGEB 2026a/b/c/d, UBA 2026a/b, BNetzA 2026j, BDEW 2026d, DWD 2026a, Destatis 2026l/t/y/z/ab, WV Stahl 2026a. Aufteilung in Transformations- sowie Sonder- und Übergangseffekte: eigene Berechnung auf Basis von AGEE-Stat 2026, BDEW 2026, KBA 2026, BDH 2026, BWP 2026, Agorameter 2026.</p>
-  <p class="foot"><b>Methodischer Hinweis:</b> Transformationseffekte ergeben sich jeweils aus dem 2026 wirksamen Zubau, also dem anteilig wirksamen Zubau 2026 zuzüglich des erstmals ganzjährig wirksamen Überhangs aus 2025. <b>EE-Zubau:</b> monatlicher Nettozubau laut Marktstammdatenregister, gewichtet mit dem nach Inbetriebnahme zur Monatsmitte verbleibenden Anteil des Jahresertrags (monatliches Erzeugungsprofil laut Agorameter), multipliziert mit technologiespezifischen Volllaststunden und dem erzeugungsgewichteten Emissionsfaktor des Strommix 2026 (Agorameter). <b>Wärmepumpen:</b> Zubau gewichtet mit dem verbleibenden Anteil am Jahreswärmebedarf; Monatsprofil = (1 − Warmwasseranteil) × GTZ-Anteil + Warmwasseranteil / 12, Gradtagzahlen nach DWD (VDI 3807, 20 °C), einwohnergewichtet nach Bundesland. <b>E-Autos:</b> wirksame Fahrzeuge (Neuzulassungen anteilig im Zulassungsjahr, Rest als Überhang im Folgejahr) × angenommene Fahrleistung × Verbrauch des ersetzten Verbrenners × Emissionsfaktor fossiler Kraftstoffe. <b>Strombedarf:</b> Der zusätzliche Strombedarf wirksamer Wärmepumpen und E-Pkw (rund 2,8 TWh) sowie von Rechenzentren (rund 2 TWh) wird in der Energiewirtschaft ausgewiesen und bewertet: E-Pkw und Rechenzentren mit dem erzeugungsgewichteten Strommix 2026 (0,33 t CO₂/MWh), Wärmepumpen mit dem saisonal gewichteten Strommix der Heizperiode (0,358 t CO₂/MWh).</p>
+  <p class="foot" style="margin-top:22px"><b>Quellen:</b> Historische Werte: Agora Energiewende nach UBA 2026a. 2026: Schätzung von Agora Energiewende basierend auf: AGEB 2026a/b/c/d, UBA 2026a/b, BNetzA 2026j, BDEW 2026d, DWD 2026a, Destatis 2026l/t/y/z/ab, WV Stahl 2026a. Aufteilung in Transformations- sowie Sonder- und Übergangseffekte: eigene Berechnung auf Basis von AGEE-Stat 2026, BDEW 2026, KBA 2026, BDH 2026, BWP 2026, Agorameter 2026.</p>
+  <p class="foot"><b>Methodischer Hinweis:</b> Transformationseffekte ergeben sich jeweils aus dem 2026 wirksamen Zubau, also dem anteilig wirksamen Zubau 2026 zuzüglich des erstmals ganzjährig wirksamen Überhangs aus 2025. <b>EE-Zubau:</b> monatlicher Nettozubau laut Marktstammdatenregister, gewichtet mit dem nach Inbetriebnahme zur Monatsmitte verbleibenden Anteil des Jahresertrags (monatliches Erzeugungsprofil laut Agorameter), multipliziert mit technologiespezifischen Volllaststunden und dem erzeugungsgewichteten Emissionsfaktor des Strommix 2026 (Agorameter). <b>Wärmepumpen:</b> Zubau gewichtet mit dem verbleibenden Anteil am Jahreswärmebedarf; Monatsprofil = (1 − Warmwasseranteil) × GTZ-Anteil + Warmwasseranteil / 12, Gradtagzahlen nach DWD (VDI 3807, 20 °C), einwohnergewichtet nach Bundesland. <b>E-Autos:</b> wirksame Fahrzeuge (Neuzulassungen anteilig im Zulassungsjahr, Rest als Überhang im Folgejahr) × angenommene Fahrleistung × Verbrauch des ersetzten Verbrenners × Emissionsfaktor fossiler Kraftstoffe. <b>Zusätzlicher Strombedarf:</b> Der Mehrverbrauch von Wärmepumpen, E-Pkw und Rechenzentren wird in der Energiewirtschaft ausgewiesen und den Transformationseffekten zugerechnet; bewertet mit dem durchschnittlichen Strommix 2026, bei Wärmepumpen mit dem Strommix der Heizperiode.</p>
 </div>
 
 <script>
 {
-const EL=0.963,DC=0.66,EW_S=12.9-EL-DC;
+const WP=0.6,EV=0.5,RZ=0.7,EL=WP+EV+RZ,EW_S=12.6-EL;
 const S=[
- {n:'Energiewirtschaft',sh:'Energie',c:'#5c5f6e',seg:[[-6.45,'t','Zubau von Wind- und Solaranlagen'],[EL,'e','Strombedarf zusätzlicher Wärmepumpen und E-Pkw'],[DC,'r','Mehrbedarf Rechenzentren (rund 2 TWh)'],[EW_S,'s','Insbesondere mehr Kohlestrom durch hohe Gaspreise (Fuel-Switch)']]},
- {n:'Industrie',sh:'Industrie',c:'#7cc4ba',seg:[[0,'t','Kein Transformationseffekt'],[-0.8,'s','Etwas mehr Stahl und Zement, aber weniger Produktion in Grundstoffchemie und übriger Industrie durch hohe fossile Energiepreise']]},
- {n:'Gebäude',sh:'Gebäude',c:'#d6559b',seg:[[-1.41,'t','Wärmepumpen (Strombedarf von rund 0,5 in der Energiewirtschaft)'],[-7.37,'s','Absatzrückgang leichtes Heizöl: Preis- und Lagereffekt']]},
- {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',seg:[[-4.50,'t','Elektro-Pkw und gestiegene THG-Quote (Strombedarf der E-Pkw von rund 0,5 in der Energiewirtschaft)'],[-11.85,'s','Preisbedingter Minderverbrauch, Lagerabbau und regionale Verlagerung des Kraftstoffabsatzes ins Ausland']]},
- {n:'Landwirtschaft',sh:'Landw.',c:'#b18ab8',seg:[[0,'t','Milchviehbestand konstant'],[-1,'s','Stickstoffdünger']]}];
+ {n:'Energiewirtschaft',sh:'Energie',c:'#5c5f6e',seg:[[-6.24,'t','Zubau von Wind- und Solaranlagen'],[EL,'e','Zusätzlicher Strombedarf von Wärmepumpen, E-Pkw und Rechenzentren'],[EW_S,'s','Mehr fossile Stromerzeugung, vor allem aus Kohle, durch hohe Gaspreise und höhere Nachfrage, insbesondere aus dem Ausland']]},
+ {n:'Industrie',sh:'Industrie',c:'#7cc4ba',seg:[[0,'t','Kein Transformationseffekt'],[-2.4,'s','Stahlproduktion stagniert, verhaltener Anstieg bei Zement, aber weniger Produktion in Grundstoffchemie und übriger Industrie durch hohe fossile Energiepreise']]},
+ {n:'Gebäude',sh:'Gebäude',c:'#d6559b',seg:[[-1.04,'t','Wärmepumpen (zusätzlicher Strombedarf vorerst im Stromsystem verbucht, sinkt mit steigendem EE-Anteil)'],[-6.0,'s','Absatzrückgang leichtes Heizöl: Preis- und Lagereffekt']]},
+ {n:'Verkehr',sh:'Verkehr',c:'#2f86c8',seg:[[-4.42,'t','Elektro-Pkw und gestiegene THG-Quote (zusätzlicher Strombedarf vorerst im Stromsystem verbucht, sinkt mit steigendem EE-Anteil)'],[-11.9,'s','Preisbedingter Minderverbrauch und regionale Verlagerung des Kraftstoffabsatzes ins Ausland']]},
+ {n:'Landwirtschaft',sh:'Landw.',c:'#b18ab8',seg:[[0,'t','Milchviehbestand konstant'],[-0.84,'s','Stickstoffdünger']]}];
 const START=649,END=629;
 let MODE=location.hash==='#option-b'?'B':'A';
-const f=v=>{const a=Math.abs(v);if(a<0.05)return '0';const r=a<1?a.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(a);return (v>0?'+':'−')+r};
+const f=v=>fi(v);
+const fi=v=>{const r=Math.round(v);return r===0?'0':(r>0?'+':'−')+Math.abs(r)};
 const light=c=>`color-mix(in srgb,${c} 45%,#fff)`;
 const hatchCss=c=>`repeating-linear-gradient(45deg,${c} 0 2px,#fff 2px 4px)`;
 const sum=(k,fn)=>S.reduce((a,x)=>a+x.seg.filter(s=>s[1]===k).reduce((b,s)=>b+fn(s[0]),0),0);
 const TG=sum('t',v=>v),dn=sum('s',v=>Math.min(0,v)),up=sum('s',v=>Math.max(0,v)),TN=TG+EL,SN=dn+up;
 
-const G=[[TN,'THG-Minderung durch Transformation (netto)','var(--d)','Der Zubau von Wind- und Solaranlagen, mehr Wärmepumpen und Elektro-Pkw sowie die gestiegene THG-Quote senken die Emissionen strukturell um rund 12 Mio. t CO₂-Äq. Der zusätzliche Strombedarf von Wärmepumpen und Elektro-Pkw erhöht sie in der Energiewirtschaft um rund 1 Mio. t.'],
- [DC,'Struktureller Mehrbedarf Rechenzentren','var(--rz)','Der Strombedarf von Rechenzentren stieg um rund 2 TWh. Dieser Anstieg ist strukturell und nicht krisenbedingt.'],
+const G=[[TN,'THG-Minderung durch Transformation (netto)','var(--d)','Der Zubau von Wind- und Solaranlagen, mehr Wärmepumpen und Elektro-Pkw sowie die gestiegene THG-Quote senken die Emissionen strukturell. Der zusätzliche Strombedarf von Wärmepumpen, Elektro-Pkw und Rechenzentren erhöht sie in der Energiewirtschaft vorerst teilweise wieder.'],
  [dn,'Temporärer Rückgang durch Sonder- und Übergangseffekte','var(--t)','Infolge der Krise stiegen die Verbraucherpreise für Diesel, Benzin und Heizöl auf Rekordniveau. Die Nachfrage reagierte mit preisbedingtem Minderverbrauch, zeitlich verschobenen Käufen (geringere Lagerbefüllung) und einer regionalen Verlagerung des Kraftstoffabsatzes. Mit sinkenden Preisen ist eine Umkehr dieser Effekte zu erwarten.'],
- [up,'Temporärer Zuwachs durch Sonder- und Übergangseffekte','var(--t)','Die hohen Gaspreise machten Kohlekraftwerke in Deutschland und Europa wieder wettbewerbsfähiger als Gaskraftwerke (Fuel-Switch).']];
-document.getElementById('gc').innerHTML=G.map(g=>`<div class="c" style="--k:${g[2]}"><div class="n">${f(g[0])}</div><div class="l">${g[1]}</div><p>${g[3]}</p></div>`).join('');
+ [up,'Temporärer Zuwachs durch Sonder- und Übergangseffekte','var(--t)','Hohe Gaspreise und eine höhere Stromnachfrage, insbesondere aus dem Ausland, ließen die fossile Stromerzeugung steigen, vor allem aus Kohle.']];
+document.getElementById('gc').innerHTML=G.map(g=>`<div class="c" style="--k:${g[2]}"><div class="n">${fi(g[0])}</div><div class="l">${g[1]}</div><p>${g[3]}</p></div>`).join('');
 
-const sw=(c,k)=>k==='t'?`background:${c}`:k==='e'?`background:${hatchCss(c)};box-shadow:inset 0 0 0 1px ${c}`:k==='r'?'background:var(--rz)':`background:${light(c)}`;
-document.getElementById('sc').innerHTML=S.map(x=>`<div class="c s" style="--k:${x.c}"><h3>${x.n} · ${f(x.seg.reduce((a,s)=>a+s[0],0))}</h3>${x.seg.map(s=>`<div class="r"><i class="dot" style="${sw(x.c,s[1])}"></i><b>${f(s[0])}</b><span>${s[2]}</span></div>`).join('')}</div>`).join('');
+const sw=(c,k)=>k==='t'?`background:${c}`:k==='e'?`background:${hatchCss(c)};box-shadow:inset 0 0 0 1px ${c}`:`background:${light(c)}`;
+document.getElementById('sc').innerHTML=S.map(x=>`<div class="c s" style="--k:${x.c}"><h3>${x.n} · ${fi(x.seg.reduce((a,s)=>a+s[0],0))}</h3>${x.seg.map(s=>`<div class="r"><i class="dot" style="${sw(x.c,s[1])}"></i><b>${fi(s[0])}</b><span>${s[2]}</span></div>`).join('')}</div>`).join('');
 
 const axis=(o,W,m,y,lo,hi,step)=>{for(let v=lo;v<=hi;v+=step)o.push(`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`)};
 const lbl=(o,x,y0,txt)=>txt.split('\n').forEach((t,i)=>o.push(`<text x="${x}" y="${y0+i*15}" text-anchor="middle">${t}</text>`));
 const pat=(id,c)=>`<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="2.6" height="6" fill="${c}"/></pattern>`;
-const ZT='<b>Rote Linie: angepasste Emissionshöchstmenge nach Klimaschutzgesetz (KSG) für 2026 (625 Mio. t CO₂-Äq.).</b> Die Zielverfehlung von rund 4 Mio. t liegt innerhalb der Spannbreite, um die vorläufige Schätzungen erfahrungsgemäß vom späteren Ist-Wert abweichen können.';
+const ZT='<b>Rote Linie: angepasste Emissionshöchstmenge nach Klimaschutzgesetz (KSG) für 2026 (625 Mio. t CO₂-Äq.).</b> Die Zielverfehlung liegt innerhalb der Spannbreite, um die vorläufige Schätzungen erfahrungsgemäß vom späteren Ist-Wert abweichen können.';
 
 const b1=document.getElementById('f1'),s1=document.getElementById('s1');
 const ziel=(o,W,m,y,sx,xFallback,HI)=>{const ZIEL=625,zn=document.getElementById('zn'),zm=document.getElementById('znm');
@@ -116,10 +115,10 @@ const ziel=(o,W,m,y,sx,xFallback,HI)=>{const ZIEL=625,zn=document.getElementById
  else o.push(`<text x="${W-m.r}" y="${y(ZIEL)+15}" text-anchor="end" style="fill:#d62020;font-weight:700">${ZIEL}</text>`)};
 
 const d1a=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:26,b:60},LO=600,HI=660;
- const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/5,bw=Math.min(sl*.42,72),wide=sl>=170,o=[pat('hD','#6e2f8a')];
+ const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/4,bw=Math.min(sl*.42,80),wide=sl>=170,o=[pat('hD','#6e2f8a')];
  const X=i=>m.l+sl*i+(sl-bw)/2,gw=bw*1.3,gx=i=>X(i)-(gw-bw)/2;
  axis(o,W,m,y,LO,HI,10);
- const L1=START+TN,L2=L1+DC,NET=L2+SN;
+ const L1=START+TN,NET=L1+SN;
  const rect=(i,a,b,c)=>o.push(`<rect x="${X(i)}" y="${y(Math.max(a,b))}" width="${bw}" height="${Math.max(1.5,Math.abs(y(a)-y(b)))}" fill="${c}"/>`);
  const val=(x,yy,t,anchor='middle',fs=13)=>o.push(`<text class="val" x="${x}" y="${yy}" text-anchor="${anchor}" style="font-size:${fs}px">${t}</text>`);
  const line=(x1,x2,v)=>o.push(`<line x1="${x1}" x2="${x2}" y1="${y(v)}" y2="${y(v)}" stroke="#b5b7bb"/>`);
@@ -131,36 +130,34 @@ const d1a=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:26,b:60},L
   o.push(`<text x="${x+gw/2}" y="${y(L+uv)-6}" text-anchor="middle">${f(uv)}${wide?' '+uTxt:''}</text><text x="${x+gw/2}" y="${y(L+dv)+15}" text-anchor="middle">${f(dv)}${wide?' '+dTxt:''}</text>`);
   val(x+gw+5,(y(L)+y(L+dv+uv))/2+5,f(dv+uv),'start',15)};
  rect(0,START,LO,'var(--sum)');val(X(0)+bw/2,y(START)-7,START);line(X(0)+bw,gx(1),START);
- ghost(1,START,TG,EL,'url(#hD)','var(--d)','Strombedarf','Minderung');
- line(gx(1)+gw,X(2),L1);
- rect(2,L1,L2,'var(--rz)');val(X(2)+bw/2,y(L2)-7,f(DC));line(X(2)+bw,gx(3),L2);
- ghost(3,L2,dn,up,'var(--t)','var(--t)','Zuwachs','Rückgang');
- line(gx(3)+gw,X(4),NET);
- rect(4,END,LO,'var(--sum)');val(X(4)+bw/2,y(END)-7,END);
- ziel(o,W,m,y,m.l+sl*4+6,X(4)-6,HI);
- (wide?['2025','THG-Minderung durch\nTransformation','Mehrbedarf\nRechenzentren','Temporäre THG-Veränderung\ndurch Sonder- und\nÜbergangseffekte','2026']:['2025','Transfor-\nmation','Rechen-\nzentren','Sonder-/Über-\ngangseffekte','2026']).forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
+ ghost(1,START,TG,EL,'url(#hD)','var(--d)','Zuwachs','Minderung');
+ line(gx(1)+gw,gx(2),L1);
+ ghost(2,L1,dn,up,'var(--t)','var(--t)','Zuwachs','Rückgang');
+ line(gx(2)+gw,X(3),NET);
+ rect(3,END,LO,'var(--sum)');val(X(3)+bw/2,y(END)-7,END);
+ ziel(o,W,m,y,m.l+sl*3+6,X(3)-6,HI);
+ (wide?['2025','THG-Minderung durch\nTransformation','Temporäre THG-Veränderung\ndurch Sonder- und\nÜbergangseffekte','2026']:['2025','Trans-\nformation','Sonder- und\nÜbergangs-\neffekte','2026']).forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
  o.push(`<line x1="${m.l}" x2="${W-m.r}" y1="${y(LO)}" y2="${y(LO)}" stroke="var(--ink)"/>`);
  s1.innerHTML=o.join('')};
 
 const d1b=()=>{const W=b1.clientWidth,H=b1.clientHeight,m={l:36,r:4,t:26,b:60},LO=600,HI=660;
- const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/7,bw=Math.min(sl*.55,64),o=[pat('hD','#6e2f8a')];
+ const y=v=>m.t+(HI-v)/(HI-LO)*(H-m.t-m.b),sl=(W-m.l-m.r)/6,bw=Math.min(sl*.52,68),o=[pat('hD','#6e2f8a')];
  const X=i=>m.l+sl*i+(sl-bw)/2;
  axis(o,W,m,y,LO,HI,10);
- const L=[START,START+TG,START+TN,START+TN+DC,START+TN+DC+dn,START+TN+DC+SN];
+ const L=[START,START+TG,START+TN,START+TN+dn,START+TN+SN];
  const rect=(i,a,b,c,st)=>o.push(`<rect x="${X(i)}" y="${y(Math.max(a,b))}" width="${bw}" height="${Math.max(1.5,Math.abs(y(a)-y(b)))}" fill="${c}"${st?` stroke="${st}"`:''}/>`);
  const val=(i,v,t)=>o.push(`<text class="val" x="${X(i)+bw/2}" y="${y(v)-7}" text-anchor="middle">${t}</text>`);
  const con=(i,v)=>o.push(`<line x1="${X(i)+bw}" x2="${X(i+1)}" y1="${y(v)}" y2="${y(v)}" stroke="#b5b7bb"/>`);
  rect(0,START,LO,'var(--sum)');val(0,START,START);con(0,L[0]);
  rect(1,L[0],L[1],'var(--d)');val(1,L[0],f(TG));con(1,L[1]);
  rect(2,L[1],L[2],'url(#hD)','#6e2f8a');val(2,L[2],f(EL));con(2,L[2]);
- rect(3,L[2],L[3],'var(--rz)');val(3,L[3],f(DC));con(3,L[3]);
- rect(4,L[3],L[4],'var(--t)');val(4,L[3],f(dn));con(4,L[4]);
- rect(5,L[4],L[5],'var(--t)');val(5,L[5],f(up));con(5,L[5]);
- rect(6,END,LO,'var(--sum)');val(6,END,END);
+ rect(3,L[2],L[3],'var(--t)');val(3,L[2],f(dn));con(3,L[3]);
+ rect(4,L[3],L[4],'var(--t)');val(4,L[4],f(up));con(4,L[4]);
+ rect(5,END,LO,'var(--sum)');val(5,END,END);
  const br=(i1,i2,low,t)=>{const by=y(low)+18,x1=X(i1),x2=X(i2)+bw;o.push(`<path d="M${x1} ${by-5}V${by}H${x2}V${by-5}" fill="none" stroke="var(--mute)"/><text class="val" x="${(x1+x2)/2}" y="${by+16}" text-anchor="middle">${t}</text>`)};
- br(1,2,L[1],'netto '+f(TN));br(4,5,L[4],'netto '+f(SN));
- ziel(o,W,m,y,m.l+sl*6+4,X(6)-6,HI);
- (sl>=125?['2025','Minderung\nTransformation','Strombedarf\nWP und E-Pkw','Mehrbedarf\nRechen-\nzentren','Temporärer\nRückgang','Temporärer\nZuwachs','2026']:['2025','Transfor-\nmation','Strom-\nbedarf','Rechen-\nzentren','Rück-\ngang','Zu-\nwachs','2026']).forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
+ br(1,2,L[1],'netto '+f(TN));br(3,4,L[3],'netto '+f(SN));
+ ziel(o,W,m,y,m.l+sl*5+4,X(5)-6,HI);
+ (sl>=140?['2025','Minderung durch\nTransformation','Zusätzlicher\nStrombedarf','Temporärer\nRückgang','Temporärer\nZuwachs','2026']:['2025','Transfor-\nmation','Strom-\nbedarf','Rück-\ngang','Zu-\nwachs','2026']).forEach((t,i)=>lbl(o,X(i)+bw/2,H-m.b+18,t));
  o.push(`<line x1="${m.l}" x2="${W-m.r}" y1="${y(LO)}" y2="${y(LO)}" stroke="var(--ink)"/>`);
  s1.innerHTML=o.join('')};
 const d1=()=>MODE==='B'?d1b():d1a();
@@ -172,7 +169,7 @@ const d2=()=>{const W=b2.clientWidth,H=b2.clientHeight,narrow=W<520,m={l:30,r:4,
  axis(o,W,m,y,LO,HI,5);
  S.forEach((s,i)=>{const x=m.l+sl*i+(sl-bw)/2,cx=x+bw/2;let pos=0,neg=0;
   s.seg.forEach(([v,k])=>{if(Math.abs(v)<0.01)return;const a=v>0?pos:neg,b=a+v;if(v>0)pos=b;else neg=b;
-   const fill=k==='t'?s.c:k==='e'?`url(#hs${i})`:k==='r'?'var(--rz)':light(s.c);
+   const fill=k==='t'?s.c:k==='e'?`url(#hs${i})`:light(s.c);
    o.push(`<rect x="${x}" y="${y(Math.max(a,b))}" width="${bw}" height="${Math.max(1.5,Math.abs(y(a)-y(b)))}" fill="${fill}"${k==='e'?` stroke="${s.c}"`:''}/>`)});
   o.push(`<text x="${cx}" y="${H-m.b+16}" text-anchor="middle">${narrow?s.sh:s.n}</text><text class="val" x="${cx}" y="${H-m.b+36}" text-anchor="middle" style="font-size:14px">${f(s.seg.reduce((a,q)=>a+q[0],0))}</text>`)});
  o.push(`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`);
